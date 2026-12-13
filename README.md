@@ -1,4 +1,18 @@
+<div align="center">
+
 # seek
+
+**Apps, windows, settings, keybinds, files and ask your AI agent in one box.**<br>
+The command palette of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-seek?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-seek/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/seek)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-seek/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 The Agent OS command palette: one box for apps, open windows, settings,
 keybinds, files, and questions for your AI agent. **Super+K** opens it; **Super+R**
@@ -40,10 +54,10 @@ opens it on the Apps filter. Press the key again, or Esc, to close it.
 - **Files**: recently used files (apps that keep `recently-used.xbel`, and what
   you opened from the palette), or type a path (`~/`, `/`) to browse a
   folder. Enter opens it with its default app.
-- **Clips**: the clipboard history ([snip](../snip)); Enter copies one again.
+- **Clips**: the clipboard history ([snip](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/snip)); Enter copies one again.
 - **Ask** your agent is always the last row ("Ask Claude", "Ask Codex"...):
   Enter opens it in a terminal with your query (`roster ask`; see
-  [roster](../roster)), its scope trace running as the palette folds away.
+  [roster](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/roster)), its scope trace running as the palette folds away.
   No agent installed, no row.
 - The companion app's Seek tab lists the same items, previews the one you
   tap beside the list (tap again to run it), works out sums, and asks your
@@ -77,3 +91,23 @@ What ran, how often, when, and from which queries is kept in
 seek --preview out.ppm   # render with sample results, no Wayland needed
 SEEK_QUERY="3.5 km in mi" seek --preview out.ppm   # another scene
 ```
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-seek/releases/latest/download
+curl -fLO $u/seek-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
+tar xf seek-x86_64.tar.gz && install -Dm755 -t ~/.local/bin seek/seek
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/seek`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/seek), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
